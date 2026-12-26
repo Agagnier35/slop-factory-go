@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+local_go="$HOME/.local/share/slop-factory/toolchains/go1.27.5/go/bin/go"
+if [[ -x "$local_go" ]]; then exec "$local_go" "$@"; fi
+if command -v go >/dev/null 2>&1; then exec go "$@"; fi
+printf 'Go is missing. Run ./scripts/setup-go first.\n' >&2
+exit 1

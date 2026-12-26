@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Linux amd64 bootstrap; leaves system packages and shell profiles untouched.
+set -euo pipefail
+[[ "$(uname -s)-$(uname -m)" == Linux-x86_64 ]] || { echo 'Install Go 1.27.5 from https://go.dev/dl/ for your platform.'; exit 1; }
+install_dir="$HOME/.local/share/slop-factory/toolchains/go1.27.5"
+if [[ -x "$install_dir/go/bin/go" ]]; then "$install_dir/go/bin/go" version; exit 0; fi
+[[ ! -e "$install_dir" ]] || { echo "Incomplete installation at $install_dir; inspect it before retrying."; exit 1; }
+staging=$(mktemp -d)
+trap 'rm -rf "$staging"' EXIT
+curl -fL https://go.dev/dl/go1.27.5.linux-amd64.tar.gz -o "$staging/go.tar.gz"
+printf '%s  %s\n' '174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91' "$staging/go.tar.gz" | sha256sum -c -
+tar -xzf "$staging/go.tar.gz" -C "$staging"
+mkdir -p "$(dirname "$install_dir")"
+mkdir "$install_dir"
+mv "$staging/go" "$install_dir/go"
+"$install_dir/go/bin/go" version

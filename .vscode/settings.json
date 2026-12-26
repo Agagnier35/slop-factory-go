@@ -1,0 +1,5 @@
+{
+  "go.goroot": "${env:HOME}/.local/share/slop-factory/toolchains/go1.27.5/go",
+  "go.toolsGopath": "${workspaceFolder}/.tools",
+  "[go]": {"editor.formatOnSave": true, "editor.defaultFormatter": "golang.go"}
+}
